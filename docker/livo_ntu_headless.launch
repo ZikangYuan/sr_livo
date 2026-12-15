@@ -1,0 +1,8 @@
+<launch>
+  <!-- Headless variant of launch/livo_ntu.launch (no rviz); output_path is passed in by run_demo.sh -->
+  <arg name="output_path" default="/tmp" />
+  <rosparam command="load" file="$(find sr_livo)/config/ntu.yaml" />
+  <param name="debug_output" type="bool" value="0"/>
+  <param name="output_path" type="string" value="$(arg output_path)"/>
+  <node pkg="sr_livo" type="livo_node" name="livo_node" output="screen" required="true" />
+</launch>
